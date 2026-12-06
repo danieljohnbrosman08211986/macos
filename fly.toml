@@ -1,25 +1,38 @@
-# fly.toml app configuration file generated for macos-p1kfta on 2026-11-21T07:12:15Z
-#
+# fly.toml app configuration file generated for macos-p1kfta
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
-#
 
 app = 'macos-p1kfta'
 primary_region = 'usa'
 
 [build]
+
 [[mounts]]
   source = 'storage'
   destination = '/storage'
 
-[http_service]
+# Forward VNC traffic directly over TCP.
+[[services]]
+  protocol = 'tcp'
   internal_port = 5900
-  force_https = true
   auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 0
-  processes = ['app']
+
+  [[services.ports]]
+    port = 5900
+
+# Forward the web UI directly over TCP.
+[[services]]
+  protocol = 'tcp'
+  internal_port = 8006
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[services.ports]]
+    port = 8006
 
 [[vm]]
-  memory = '8000000000000000000pb'
+  memory = '1gb'
   cpu_kind = 'shared'
   cpus = 1
